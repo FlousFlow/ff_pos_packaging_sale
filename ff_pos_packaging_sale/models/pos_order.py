@@ -66,7 +66,8 @@ class PosOrderLine(models.Model):
                 raise ValidationError(_("Packaging %(packaging)s does not belong to product %(product)s.",
                                         packaging=line.ff_packaging_id.display_name,
                                         product=line.product_id.display_name))
-            if line.ff_packaging_uom_id and line.ff_packaging_uom_id not in line.product_id.product_tmpl_id.uom_ids:
+            allowed_uoms = line.product_id.product_tmpl_id.uom_ids | line.product_id.uom_id
+            if line.ff_packaging_uom_id and line.ff_packaging_uom_id not in allowed_uoms:
                 raise ValidationError(_("Packaging UoM %(packaging)s is not configured on product %(product)s.",
                                         packaging=line.ff_packaging_uom_id.display_name,
                                         product=line.product_id.display_name))

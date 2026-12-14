@@ -1,5 +1,13 @@
 # Odoo 20 Engineering Log
 
+## 2026-12-14 — Accept product base UoM in POS packaging validation
+
+- Module/version: `ff_pos_packaging_sale` 20.0.1.0.11.
+- Root cause: the POS unit selector offers the product's base `uom_id`, but the server constraint only allowed alternative UoMs in `product.template.uom_ids`; a valid base-unit sale therefore failed order synchronization.
+- Change: validate selected UoMs against the union of the product template's configured alternatives and its base UoM. Keep rejection for unrelated UoMs and add regression coverage for both cases.
+- Verification: pending test DB upgrade and focused Odoo module tests.
+- Boundary: deployment awaits successful staging validation and backup.
+
 ## 2026-11-08 — Remove POS packaging choice popup
 
 - Module: `ff_pos_packaging_sale` `20.0.1.0.5`.

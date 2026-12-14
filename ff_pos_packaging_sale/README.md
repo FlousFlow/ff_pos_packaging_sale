@@ -10,6 +10,7 @@ Sell products by configured packagings in Odoo 20 POS and Sales. In POS, a produ
 - POS evaluates the active pricelist at the package's contained-unit quantity and multiplies the resulting per-unit price by that quantity.
 - Without a matching pricelist rule, POS uses the product's sale price per unit multiplied by the package quantity.
 - POS order lines retain packaging identity and contained quantity; stock quantities are converted at Odoo 20 stock hooks.
+- The product's base UoM and configured alternative UoMs are both valid POS selling units; unconfigured UoMs remain rejected.
 - POS invoices preserve packaging metadata. Refund lines preserve the selected package.
 
 ## Configure

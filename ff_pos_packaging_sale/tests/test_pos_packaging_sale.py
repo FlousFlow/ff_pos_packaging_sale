@@ -331,3 +331,20 @@ class TestPosPackagingSale(TestPoSCommon):
         ])
         with self.assertRaises(ValidationError):
             order.lines.ff_packaging_id = other_pkg.id
+
+    def test_base_uom_is_valid_pos_packaging_uom(self):
+        order = self._create_order([
+            self._order_line_vals(self.product_pepsi, None, 1)
+        ])
+        line = order.lines
+
+        line.write({
+            'ff_packaging_uom_id': self.product_pepsi.uom_id.id,
+            'ff_packaging_name': self.product_pepsi.uom_id.name,
+            'ff_packaging_qty': 1,
+        })
+
+        self.assertEqual(line.ff_base_uom_qty, 1)
+
+        with self.assertRaises(ValidationError):
+            line.write({'ff_packaging_uom_id': self.uom_box6.id})
