@@ -5,8 +5,9 @@
 - Module/version: `ff_pos_packaging_sale` 20.0.1.0.11.
 - Root cause: the POS unit selector offers the product's base `uom_id`, but the server constraint only allowed alternative UoMs in `product.template.uom_ids`; a valid base-unit sale therefore failed order synchronization.
 - Change: validate selected UoMs against the union of the product template's configured alternatives and its base UoM. Keep rejection for unrelated UoMs and add regression coverage for both cases.
-- Verification: pending test DB upgrade and focused Odoo module tests.
-- Boundary: deployment awaits successful staging validation and backup.
+- Verification: upgraded staging to 20.0.1.0.11; an Odoo shell check against product `[0033726]` accepted its base UoM `Units` and continued rejecting an unrelated `Minutes` UoM. Python compilation and `git diff --check` passed. The module test class could not initialize because the existing test database lacks `product.product_category_services`, so the full suite remains unverified.
+- Deployment: staged source and DB upgrade completed after DB, filestore and addon backups in `/var/backups/ff-pos-packaging-uom-20261214T085301Z/`; `odoo-test` is active.
+- Boundary: production config 5 still has an open POS session; production upgrade is deferred to avoid interrupting cashier work.
 
 ## 2026-11-08 — Remove POS packaging choice popup
 
